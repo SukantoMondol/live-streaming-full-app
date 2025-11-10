@@ -95,7 +95,7 @@ const SignUpWithPhoneScreen: React.FC<SignUpWithPhoneScreenProps> = ({ onNext })
           {/* Terms */}
           <div className="text-center">
             <p className="text-white/80 text-sm">
-              By using Riolive, you agree to the{' '}
+              By using Worldlive, you agree to the{' '}
               <span className="underline cursor-pointer hover:text-white transition-colors">
                 Terms Of Services
               </span>

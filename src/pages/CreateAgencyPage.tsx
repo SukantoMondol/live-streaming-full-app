@@ -8,7 +8,7 @@ interface CreateAgencyPageProps {
 
 const CreateAgencyPage: React.FC<CreateAgencyPageProps> = ({ onNavigate, onBack }) => {
   const [formData, setFormData] = useState({
-    rioLiveId: '',
+    worldLiveId: '',
     verificationCode: '',
     country: '',
     description: '',
@@ -57,24 +57,24 @@ const CreateAgencyPage: React.FC<CreateAgencyPageProps> = ({ onNavigate, onBack 
       <div className="flex-1 px-6 pb-20 overflow-y-auto">
         {/* Form Fields */}
         <div className="space-y-4 mb-6">
-          {/* Your RioLive id */}
+          {/* Your WorldLive id */}
           <div>
             <label className="block text-black text-sm font-medium mb-2">
-              *Your RioLive id
+              *Your WorldLive id
             </label>
             <input
               type="text"
               placeholder="ID Number"
-              value={formData.rioLiveId}
-              onChange={(e) => handleInputChange('rioLiveId', e.target.value)}
+              value={formData.worldLiveId}
+              onChange={(e) => handleInputChange('worldLiveId', e.target.value)}
               className="w-full px-4 py-3 bg-gray-200 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
           </div>
 
-          {/* RioLive Verification Code */}
+          {/* WorldLive Verification Code */}
           <div>
             <label className="block text-black text-sm font-medium mb-2">
-              RioLive Verification Code
+              WorldLive Verification Code
             </label>
             <div className="flex gap-2">
               <input

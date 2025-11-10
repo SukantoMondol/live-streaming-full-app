@@ -53,19 +53,19 @@ const AgentInfoScreen: React.FC<AgentInfoScreenProps> = ({ onNavigate: _onNaviga
 
         {/* Agency Name */}
         <div className="text-center mb-4">
-          <h2 className="text-black text-xl font-bold">Rio Agency</h2>
+          <h2 className="text-black text-xl font-bold">World Agency</h2>
         </div>
 
         {/* Description Text */}
         <div className="text-center mb-8 px-4">
           <p className="text-black text-sm leading-relaxed">
-            You have already become a member of the [Rio Agency]. Please contact official customer service or the agency leader if you have any problems
+            You have already become a member of the [World Agency]. Please contact official customer service or the agency leader if you have any problems
           </p>
         </div>
 
         {/* Contact Cards */}
         <div className="space-y-4">
-          {/* Agent RioLive ID Card */}
+          {/* Agent WorldLive ID Card */}
           <div 
             className="w-full rounded-2xl p-6"
             style={{
@@ -75,7 +75,7 @@ const AgentInfoScreen: React.FC<AgentInfoScreenProps> = ({ onNavigate: _onNaviga
           >
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-black text-lg font-bold mb-2">Agent RioLive ID</h3>
+                <h3 className="text-black text-lg font-bold mb-2">Agent WorldLive ID</h3>
                 <p className="text-black text-base">ID: 3236586</p>
               </div>
               <button className="w-8 h-8 bg-white/30 rounded-lg flex items-center justify-center">

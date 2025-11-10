@@ -39,7 +39,7 @@ import AuthenticationPage from './pages/AuthenticationPage'
 import PhotoUploadPage from './pages/PhotoUploadPage'
 import PhoneBindingPage from './pages/PhoneBindingPage'
 import SettingsPage from './pages/SettingsPage'
-import AboutRioPage from './pages/AboutRioPage'
+import AboutWorldPage from './pages/AboutRioPage'
 import CustomerServicePage from './pages/CustomerServicePage'
 import AgencyScreen from './pages/AgencyScreen'
 import CreateAgencyPage from './pages/CreateAgencyPage'
@@ -171,7 +171,7 @@ function App() {
       case 'settings':
         return <SettingsPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
       case 'about-rio':
-        return <AboutRioPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+        return <AboutWorldPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
       case 'agency':
         return <AgencyScreen onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
       case 'create-agency':

@@ -61,9 +61,9 @@ const CoinSellerScreen: React.FC<CoinSellerScreenProps> = ({ onNavigate: _onNavi
             />
           </div>
 
-          {/* RioLive Verification Code Field */}
+          {/* WorldLive Verification Code Field */}
           <div>
-            <label className="block text-black text-sm font-semibold mb-2">RioLive Verification Code</label>
+            <label className="block text-black text-sm font-semibold mb-2">WorldLive Verification Code</label>
             <div className="flex space-x-2">
               <input
                 type="text"

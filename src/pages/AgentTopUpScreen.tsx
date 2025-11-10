@@ -151,7 +151,7 @@ const AgentTopUpScreen: React.FC<AgentTopUpScreenProps> = ({ onNavigate, onBack 
             <div className="flex items-start space-x-2">
               <span className="text-black text-sm font-bold">1.</span>
               <span className="text-black text-sm">
-                Please Contact to Riolive Admin for recharge
+                Please Contact to Worldlive Admin for recharge
               </span>
             </div>
             

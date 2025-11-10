@@ -134,7 +134,7 @@ const PhoneBindingPage: React.FC<PhoneBindingPageProps> = ({ onNavigate: _onNavi
           transition={{ delay: 0.5 }}
           className="text-center text-sm text-gray-600"
         >
-          <span>By using Riolive, you agree to the </span>
+          <span>By using Worldlive, you agree to the </span>
           <a href="#" className="text-blue-600 underline">Terms Of Services</a>
           <span> And </span>
           <a href="#" className="text-blue-600 underline">Privacy Policy</a>

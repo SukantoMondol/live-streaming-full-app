@@ -93,7 +93,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNext }) => {
 
           {/* Terms */}
           <p className="text-purple-200 text-xs text-center px-4 leading-relaxed pt-2">
-            By using Riolive, you agree to the{' '}
+            By using Worldlive, you agree to the{' '}
             <span className="underline cursor-pointer hover:text-white transition-colors font-medium">
               Terms Of Services
             </span>

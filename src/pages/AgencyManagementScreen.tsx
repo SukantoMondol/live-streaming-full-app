@@ -76,9 +76,9 @@ const AgencyManagementScreen: React.FC<AgencyManagementScreenProps> = ({ onNavig
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-6 h-6 rounded-full overflow-hidden">
-                    <img src="/user.jpg" alt="Rio" className="w-full h-full object-cover"/>
+                    <img src="/user.jpg" alt="World" className="w-full h-full object-cover"/>
                   </div>
-                  <span className="text-black text-sm">Rio</span>
+                  <span className="text-black text-sm">World</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <path d="M9 18l6-6-6-6" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>

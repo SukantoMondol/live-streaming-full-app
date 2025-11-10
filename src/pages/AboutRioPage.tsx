@@ -1,12 +1,12 @@
 import React from 'react'
 import FooterBar from '../components/FooterBar'
 
-interface AboutRioPageProps {
+interface AboutWorldPageProps {
   onNavigate?: (screen: string) => void
   onBack?: () => void
 }
 
-const AboutRioPage: React.FC<AboutRioPageProps> = ({ onNavigate, onBack }) => {
+const AboutWorldPage: React.FC<AboutWorldPageProps> = ({ onNavigate, onBack }) => {
   return (
     <div
       className="w-full min-h-screen flex flex-col relative overflow-hidden"
@@ -30,24 +30,24 @@ const AboutRioPage: React.FC<AboutRioPageProps> = ({ onNavigate, onBack }) => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <h1 className="text-xl font-bold text-black">About Rio</h1>
+          <h1 className="text-xl font-bold text-black">About World</h1>
           <div className="w-8"></div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="flex-1 px-6 pb-20 overflow-y-auto">
-        {/* About Rio Content */}
+        {/* About World Content */}
         <div className="bg-white/60 backdrop-blur-sm rounded-xl p-6 shadow-sm">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">Rio Live</h2>
+            <h2 className="text-2xl font-bold text-gray-800 mb-2">World Live</h2>
             <p className="text-gray-600">Version 5.2.392.1128</p>
           </div>
           
           <div className="space-y-4">
             <div className="text-center">
               <p className="text-gray-700 text-sm leading-relaxed">
-                Rio Live is a revolutionary live streaming platform that brings people together from around the world. 
+                World Live is a revolutionary live streaming platform that brings people together from around the world. 
                 Experience the magic of real-time connections, entertainment, and community building.
               </p>
             </div>
@@ -66,8 +66,8 @@ const AboutRioPage: React.FC<AboutRioPageProps> = ({ onNavigate, onBack }) => {
             <div className="border-t border-gray-200 pt-4">
               <h3 className="text-lg font-semibold text-gray-800 mb-3">Contact Us</h3>
               <div className="space-y-2 text-sm text-gray-600">
-                <p>Email: support@riolive.com</p>
-                <p>Website: www.riolive.com</p>
+                <p>Email: support@worldlive.com</p>
+                <p>Website: www.worldlive.com</p>
                 <p>Customer Service: 24/7 Available</p>
               </div>
             </div>
@@ -131,4 +131,4 @@ const AboutRioPage: React.FC<AboutRioPageProps> = ({ onNavigate, onBack }) => {
   )
 }
 
-export default AboutRioPage
+export default AboutWorldPage

@@ -228,11 +228,11 @@ const AgencyCenterScreen: React.FC<AgencyCenterScreenProps> = ({ onNavigate, onB
               <div className="w-20 h-20 rounded-full overflow-hidden mb-3">
                 <img 
                   src="/user.jpg" 
-                  alt="Rio" 
+                  alt="World" 
                   className="w-full h-full object-cover"
                 />
               </div>
-              <h3 className="text-black text-lg font-bold">Rio</h3>
+              <h3 className="text-black text-lg font-bold">World</h3>
             </div>
             
             {/* Phone Number */}

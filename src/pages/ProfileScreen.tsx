@@ -40,7 +40,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
     { icon: '📊', label: 'Level', color: 'bg-blue-500', navigate: 'rich-level' },
     { icon: '🛠️', label: 'Customer Service', color: 'bg-red-500', navigate: 'customer-service' },
     { icon: '⚙️', label: 'Setting', color: 'bg-gray-500', navigate: 'settings' },
-    { icon: 'ℹ️', label: 'About Rio Live', color: 'bg-red-500', navigate: 'about-rio' },
+    { icon: 'ℹ️', label: 'About World Live', color: 'bg-red-500', navigate: 'about-rio' },
     { icon: '👤', label: 'Invite user', color: 'bg-red-500', navigate: 'invite-friends' },
     { icon: '✨', label: 'Beauty Filter', color: 'bg-blue-500' },
   ]
