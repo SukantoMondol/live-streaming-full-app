@@ -132,3 +132,4 @@ const AboutWorldPage: React.FC<AboutWorldPageProps> = ({ onNavigate, onBack }) =
 }
 
 export default AboutWorldPage
+
