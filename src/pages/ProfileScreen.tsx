@@ -21,20 +21,20 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
     // Second Grid (1x4)
     { icon: '📞', label: 'Call Management', color: 'bg-blue-500', navigate: 'call-management' },
     { icon: '🏢', label: 'My Agency', color: 'bg-blue-500', navigate: 'agency' },
-    { icon: '💰', label: 'Wallet', color: 'bg-yellow-500' },
-    { icon: '☁️', label: 'Live Data', color: 'bg-blue-500' },
+    { icon: '💰', label: 'Wallet', color: 'bg-yellow-500', navigate: 'wallet' },
+    { icon: '☁️', label: 'Live Data', color: 'bg-blue-500', navigate: 'live-data' },
     
     // Third Grid (2x3 + 1 below)
     { icon: '🏢', label: 'Agency Management', color: 'bg-blue-500', navigate: 'agency-management' },
-    { icon: '📈', label: 'Add Host', color: 'bg-blue-500' },
+    { icon: '📈', label: 'Add Host', color: 'bg-blue-500', navigate: 'add-host' },
     { icon: '👤', label: 'Invite Agent', color: 'bg-red-500', navigate: 'invite-friends' },
     
     // Official Support (centered below third grid)
-    { icon: '🎧', label: 'Official Support', color: 'bg-yellow-500' },
+    { icon: '🎧', label: 'Official Support', color: 'bg-yellow-500', navigate: 'customer-service' },
     
     // Fourth Grid (1x2)
-    { icon: '🪙', label: 'Coin Grab', color: 'bg-yellow-500' },
-    { icon: '📊', label: 'Diamond Trading', color: 'bg-orange-500' },
+    { icon: '🪙', label: 'Coin Grab', color: 'bg-yellow-500', navigate: 'coin-grab' },
+    { icon: '📊', label: 'Diamond Trading', color: 'bg-orange-500', navigate: 'diamond-trading' },
     
     // Fifth Grid (2x3)
     { icon: '📊', label: 'Level', color: 'bg-blue-500', navigate: 'rich-level' },
@@ -201,7 +201,10 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
               ))}
             </div>
             <div className="flex justify-center">
-              <button className="flex flex-col items-center hover:bg-white/20 rounded-lg p-2 transition-colors">
+              <button 
+                onClick={() => features[15].navigate && onNavigate?.(features[15].navigate)}
+                className="flex flex-col items-center hover:bg-white/20 rounded-lg p-2 transition-colors"
+              >
                 <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center mb-2">
                   <span className="text-white text-lg">{features[15].icon}</span>
                 </div>

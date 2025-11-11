@@ -62,6 +62,11 @@ import InviteFriendsPage from './pages/InviteFriendsPage'
 import InvitePage from './pages/InvitePage'
 import RewardsPage from './pages/RewardsPage'
 import VIPPage from './pages/VIPPage'
+import WalletPage from './pages/WalletPage'
+import LiveDataPage from './pages/LiveDataPage'
+import CoinGrabPage from './pages/CoinGrabPage'
+import DiamondTradingPage from './pages/DiamondTradingPage'
+import AddHostPage from './pages/AddHostPage'
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState('splash')
@@ -214,6 +219,16 @@ function App() {
         return <RewardsPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
       case 'vip':
         return <VIPPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+      case 'wallet':
+        return <WalletPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+      case 'live-data':
+        return <LiveDataPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+      case 'coin-grab':
+        return <CoinGrabPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+      case 'diamond-trading':
+        return <DiamondTradingPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
+      case 'add-host':
+        return <AddHostPage onNavigate={(screen) => navigateToWithHistory(screen)} onBack={() => navigateBack()} />
       default:
         return <SplashScreen onNext={() => navigateTo('choose-account')} onMoreLogin={() => navigateTo('more-login')} />
     }
