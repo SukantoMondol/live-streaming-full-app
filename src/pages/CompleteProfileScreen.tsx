@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 
 interface CompleteProfileScreenProps {
@@ -10,27 +10,51 @@ const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({ onNext })
   const [age, setAge] = useState('')
   const [gender, setGender] = useState('')
   const [invitationNumber, setInvitationNumber] = useState('')
+  const [profilePicture, setProfilePicture] = useState<string>('/user.jpg')
+  const fileInputRef = useRef<HTMLInputElement>(null)
   
   // Generate user ID based on role
   const generateUserId = () => {
-    // This would typically come from backend/database based on user role
-    // For now, using example BD business developer ID
     return 1001
   }
   
   const userId = generateUserId()
+
+  // Handle profile picture upload
+  const handleProfilePictureClick = () => {
+    fileInputRef.current?.click()
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setProfilePicture(reader.result as string)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  // Update profile picture when gender is selected
+  const handleGenderSelect = (selectedGender: string) => {
+    setGender(selectedGender)
+    if (selectedGender === 'male') {
+      setProfilePicture('/image1.png')
+    } else if (selectedGender === 'female') {
+      setProfilePicture('/image2.png')
+    }
+  }
 
   return (
     <div 
       className="w-full min-h-screen flex flex-col px-6 relative overflow-hidden"
       style={{
         maxWidth: '430px',
-        
         background: 'linear-gradient(91.52deg, #9055FA 1.16%, #ED7FF0 42.19%, #FFA475 83.22%)',
         margin: '0 auto'
       }}
     >
-
       {/* Header */}
       <div className="flex items-center justify-center py-4 relative">
         <motion.button
@@ -57,23 +81,33 @@ const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({ onNext })
           <div className="flex flex-col items-center">
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="relative w-32 h-32 rounded-full overflow-hidden shadow-2xl"
+              whileTap={{ scale: 0.95 }}
+              onClick={handleProfilePictureClick}
+              className="relative w-32 h-32 rounded-full overflow-hidden shadow-2xl cursor-pointer border-4 border-white"
             >
               <img 
-                src="/image.png" 
+                src={profilePicture} 
                 alt="Profile Picture" 
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  console.log('Profile image failed to load:', e);
-                  e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik02NCA0MEM3My45NDExIDQwIDgyIDQ4LjA1ODkgODIgNThDODIgNjcuOTQxMSA3My45NDExIDc2IDY0IDc2QzU0LjA1ODkgNzYgNDYgNjcuOTQxMSA0NiA1OEM0NiA0OC4wNTg5IDU0LjA1ODkgNDAgNjQgNDBaIiBmaWxsPSIjOUI5QkE1Ii8+CjxwYXRoIGQ9Ik0zNiAxMDBDNDUuOTQxMSAxMDAgNTQgMTA4LjA1OSA1NCAxMThDNTQgMTI3Ljk0MSA0NS45NDExIDEzNiAzNiAxMzZDMjYuMDU4OSAxMzYgMTggMTI3Ljk0MSAxOCAxMThDMTggMTA4LjA1OSAyNi4wNTg5IDEwMCAzNiAxMDBaIiBmaWxsPSIjOUI5QkE1Ii8+CjxwYXRoIGQ9Ik05MiAxMDBDMTAxLjk0MSAxMDAgMTEwIDEwOC4wNTkgMTEwIDExOEMxMTAgMTI3Ljk0MSAxMDEuOTQxIDEzNiA5MiAxMzZDODIuMDU4OSAxMzYgNzQgMTI3Ljk0MSA3NCAxMThDNzQgMTA4LjA1OSA4Mi4wNTg5IDEwMCA5MiAxMDBaIiBmaWxsPSIjOUI5QkE1Ii8+Cjwvc3ZnPgo=';
+                  e.currentTarget.src = '/user.jpg'
                 }}
               />
-              <div className="absolute bottom-0 right-0 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg">
-                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                <div className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center">
+                  <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 0 0110.07 4h3.86a2 0 011.664.89l.812 1.22A2 0 0018.07 7H19a2 0 012 2v9a2 0 01-2 2H5a2 0 01-2-2V9z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
               </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="hidden"
+              />
             </motion.div>
             {/* User ID Display */}
             <div className="mt-4 text-white text-center">
@@ -95,22 +129,22 @@ const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({ onNext })
             </div>
 
             {/* Age */}
-            <div className="bg-white rounded-2xl p-4 shadow-xl">
+            <div className="bg-white rounded-2xl p-4 shadow-xl relative">
               <select
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
-                className="w-full bg-transparent text-gray-800 focus:outline-none text-lg"
+                className="w-full bg-transparent text-gray-800 focus:outline-none text-lg appearance-none"
               >
                 <option value="">Select age</option>
-                <option value="18">18</option>
-                <option value="19">19</option>
-                <option value="20">20</option>
-                <option value="21">21</option>
-                <option value="22">22</option>
-                <option value="23">23</option>
-                <option value="24">24</option>
-                <option value="25">25</option>
+                {Array.from({ length: 50 }, (_, i) => i + 18).map((age) => (
+                  <option key={age} value={age.toString()}>{age}</option>
+                ))}
               </select>
+              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -121,43 +155,51 @@ const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({ onNext })
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => setGender('male')}
-                className={`w-20 h-20 rounded-full flex flex-col items-center justify-center ${
-                  gender === 'male' ? 'bg-blue-500' : 'bg-white/20'
+                onClick={() => handleGenderSelect('male')}
+                className={`relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 ${
+                  gender === 'male' 
+                    ? 'bg-blue-500 shadow-lg ring-4 ring-blue-300' 
+                    : 'bg-white/20 hover:bg-white/30'
                 }`}
               >
+                <div className={`absolute left-0 top-0 w-12 h-12 rounded-full ${
+                  gender === 'male' ? 'bg-blue-600' : 'bg-blue-400'
+                } transform -translate-x-2 -translate-y-2`} />
                 <img 
                   src="/image1.png" 
                   alt="Male Avatar" 
-                  className="w-12 h-12 rounded-full object-cover"
+                  className="w-16 h-16 rounded-full object-cover relative z-10 border-2 border-white"
                   onError={(e) => {
-                    console.log('Male avatar failed to load:', e);
-                    e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMDA3QkZGIi8+CjxwYXRoIGQ9Ik0yNCAyMEMyNy4zMTM3IDIwIDMwIDE3LjMxMzcgMzAgMTVDMzAgMTIuNjg2MyAyNy4zMTM3IDEwIDI0IDEwQzIwLjY4NjMgMTAgMTggMTIuNjg2MyAxOCAxNUMyOCAxNy4zMTM3IDIwLjY4NjMgMjAgMjQgMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMzZDMjEuOTQxMSAzNiAzMCAyOC4wNTg5IDMwIDE4QzMwIDcuOTQxMTMgMjEuOTQxMSAwIDEyIDBDMi4wNTg4NyAwIC02IDcuOTQxMTMgLTYgMThDLTYgMjguMDU4OSAyLjA1ODg3IDM2IDEyIDM2WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==';
+                    e.currentTarget.src = '/user.jpg'
                   }}
                 />
-                <span className="text-white text-sm font-semibold mt-1">Male</span>
+                <span className="text-white text-sm font-semibold mt-2 relative z-10">Male</span>
               </motion.button>
               
-              <span className="text-white/60 text-lg">Or</span>
+              <span className="text-white/80 text-lg font-medium">Or</span>
               
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => setGender('female')}
-                className={`w-20 h-20 rounded-full flex flex-col items-center justify-center ${
-                  gender === 'female' ? 'bg-pink-500' : 'bg-white/20'
+                onClick={() => handleGenderSelect('female')}
+                className={`relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 ${
+                  gender === 'female' 
+                    ? 'bg-pink-500 shadow-lg ring-4 ring-pink-300' 
+                    : 'bg-white/20 hover:bg-white/30'
                 }`}
               >
+                <div className={`absolute left-0 top-0 w-12 h-12 rounded-full ${
+                  gender === 'female' ? 'bg-pink-600' : 'bg-pink-400'
+                } transform -translate-x-2 -translate-y-2`} />
                 <img 
                   src="/image2.png" 
                   alt="Female Avatar" 
-                  className="w-12 h-12 rounded-full object-cover"
+                  className="w-16 h-16 rounded-full object-cover relative z-10 border-2 border-white"
                   onError={(e) => {
-                    console.log('Female avatar failed to load:', e);
-                    e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjRkY2MkE1Ii8+CjxwYXRoIGQ9Ik0yNCAyMEMyNy4zMTM3IDIwIDMwIDE3LjMxMzcgMzAgMTVDMzAgMTIuNjg2MyAyNy4zMTM3IDEwIDI0IDEwQzIwLjY4NjMgMTAgMTggMTIuNjg2MyAxOCAxNUMyOCAxNy4zMTM3IDIwLjY4NjMgMjAgMjQgMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMzZDMjEuOTQxMSAzNiAzMCAyOC4wNTg5IDMwIDE4QzMwIDcuOTQxMTMgMjEuOTQxMSAwIDEyIDBDMi4wNTg4NyAwIC02IDcuOTQxMTMgLTYgMThDLTYgMjguMDU4OSAyLjA1ODg3IDM2IDEyIDM2WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==';
+                    e.currentTarget.src = '/user.jpg'
                   }}
                 />
-                <span className="text-white text-sm font-semibold mt-1">Female</span>
+                <span className="text-white text-sm font-semibold mt-2 relative z-10">Female</span>
               </motion.button>
             </div>
           </div>

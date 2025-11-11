@@ -137,47 +137,61 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Navigation Tabs - Scrollable */}
+        {/* Navigation Tabs - Fully Responsive */}
         <div
-          className="flex space-x-2 mb-4 overflow-x-auto scrollbar-hide"
-          style={{ width: '100%', maxWidth: '100%', minHeight: '28px' }}
+          className="flex space-x-2 mb-4 overflow-x-auto"
+          style={{ 
+            width: '100%',
+            WebkitOverflowScrolling: 'touch',
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none'
+          }}
         >
-          {tabs.map((tab) => (
-            <motion.button
-              key={tab}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                setActiveTab(tab)
-                if (tab === 'Party Room') {
-                  onNavigate?.('party-room')
-                } else if (tab === 'Multi') {
-                  onNavigate?.('multi')
-                } else if (tab === 'PK') {
-                  onNavigate?.('pk')
-                } else {
-                  // New and Explore stay on home screen, just change active tab
-                }
-              }}
-              className={`rounded-lg text-xs font-medium transition-all duration-300 whitespace-nowrap px-2 py-1.5 flex-shrink-0 ${
-                activeTab === tab
-                  ? 'bg-green-200 border-2 border-green-400 text-green-800'
-                  : 'bg-white/30 text-white'
-              }`}
-              style={{
-                background: activeTab === tab ? '#B8EB85' : '#FFFFFF30',
-                border: activeTab === tab ? '2px solid #B8EB85' : 'none'
-              }}
-            >
-              {tab}
-            </motion.button>
-          ))}
+          <style>{`
+            .tabs-container::-webkit-scrollbar {
+              display: none;
+            }
+          `}</style>
+          <div className="flex space-x-2 tabs-container" style={{ minWidth: 'max-content' }}>
+            {tabs.map((tab) => (
+              <motion.button
+                key={tab}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setActiveTab(tab)
+                  if (tab === 'Party Room') {
+                    onNavigate?.('party-room')
+                  } else if (tab === 'Multi') {
+                    onNavigate?.('multi')
+                  } else if (tab === 'PK') {
+                    onNavigate?.('pk')
+                  } else {
+                    // New and Explore stay on home screen, just change active tab
+                  }
+                }}
+                className={`rounded-lg font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 ${
+                  activeTab === tab
+                    ? 'bg-green-200 text-green-800 shadow-md'
+                    : 'bg-gray-800 text-white'
+                }`}
+                style={{
+                  padding: '8px 16px',
+                  fontSize: 'clamp(11px, 2.5vw, 14px)',
+                  minWidth: 'fit-content',
+                  background: activeTab === tab ? '#B8EB85' : 'rgba(31, 41, 55, 0.8)',
+                  color: activeTab === tab ? '#166534' : '#FFFFFF',
+                  border: activeTab === tab ? 'none' : 'none',
+                  boxShadow: activeTab === tab ? '0 2px 8px rgba(184, 235, 133, 0.3)' : 'none'
+                }}
+              >
+                {tab}
+              </motion.button>
+            ))}
+          </div>
         </div>
-        {/* Global Section */}
-        <div
-          className="flex items-center justify-between px-2 py-1.5 rounded-lg w-full"
-          style={{ width: '100%', maxWidth: '100%', minHeight: '28px' }}
-        >
+        {/* Global Section - Responsive */}
+        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg w-full flex-wrap gap-2">
           <div className="flex items-center space-x-2">
             <motion.div
               animate={{ 
@@ -188,7 +202,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
                 rotate: { duration: 8, repeat: Infinity, ease: "linear" },
                 scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
               }}
-              className="w-4 h-4"
+              className="w-4 h-4 flex-shrink-0"
             >
               <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                 <defs>
@@ -198,41 +212,37 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
                     <stop offset="100%" stopColor="#9370DB" />
                   </linearGradient>
                 </defs>
-                {/* Planet body */}
                 <circle cx="12" cy="12" r="10" fill="url(#planetGradient)" />
-                {/* Planet rings */}
                 <ellipse cx="12" cy="12" rx="12" ry="3" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1" opacity="0.6" />
                 <ellipse cx="12" cy="12" rx="8" ry="2" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="0.5" opacity="0.4" />
-                {/* Planet surface details */}
                 <circle cx="8" cy="8" r="1.5" fill="rgba(255,255,255,0.2)" />
                 <circle cx="15" cy="10" r="1" fill="rgba(255,255,255,0.15)" />
                 <circle cx="10" cy="15" r="0.8" fill="rgba(255,255,255,0.1)" />
               </svg>
             </motion.div>
-            <span className="text-white text-xs font-medium">Global</span>
+            <span className="text-white text-xs font-medium whitespace-nowrap">Global</span>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 flex-wrap">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => onNavigate?.('country')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 ${
+              className={`px-2 sm:px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 whitespace-nowrap ${
                 selectedCountry === 'Philippines' ? 'bg-blue-500 text-white' : 'bg-white/30 text-white'
               }`}
             >
-              🇵🇭 Philippines
+              🇵🇭 <span className="hidden sm:inline">Philippines</span><span className="sm:hidden">PH</span>
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedCountry('Turkey')}
-              className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 ${
+              className={`px-2 py-1 rounded-full text-xs font-medium transition-all duration-300 whitespace-nowrap ${
                 selectedCountry === 'Turkey' ? 'bg-red-500 text-white' : 'bg-white/30 text-white'
               }`}
-              style={{ fontSize: '10px', padding: '3px die' }}
             >
-              🇹🇷 <span style={{ display: window.innerWidth < 375 ? 'inline' : 'none' }}>TR</span><span style={{ display: window.innerWidth >= 375 ? 'inline' : 'none' }}>Turkey</span>
+              🇹🇷 <span className="hidden sm:inline">Turkey</span><span className="sm:hidden">TR</span>
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.1 }}
@@ -269,8 +279,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
           </div>
         </motion.div>
 
-        {/* Live Stream Grid */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* Live Stream Grid - Fully Responsive */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {liveStreams.map((stream, index) => (
             <motion.div
               key={stream.id}
@@ -279,60 +289,47 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ scale: 1.05 }}
               onClick={() => onNavigate?.('user-live')}
-              className="relative cursor-pointer"
+              className="relative cursor-pointer w-full"
               style={{
-                width: '189px',
-                
                 borderRadius: '25px',
                 background: '#D9D9D9',
                 boxShadow: 'inset 0 1px 4px rgba(255, 255, 255, 0.25), inset 0 1px 4px rgba(255, 255, 255, 0.25)',
-                overflow: 'hidden'
+                overflow: 'hidden',
+                aspectRatio: '9/12'
               }}
             >
               {/* Image Section */}
-              <div
-                className="relative"
-                style={{
-                  width: '100%',
-                  
-                  overflow: 'hidden'
-                }}
-              >
+              <div className="relative w-full h-3/4 overflow-hidden">
                 <img
                   src={stream.image}
                   alt={stream.name}
                   className="w-full h-full object-cover"
                 />
 
-                <div className="absolute bottom-2 left-2 text-white text-xs px-2 py-1 font-semibold">
+                <div className="absolute bottom-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded font-semibold">
                   Live
                 </div>
 
-                <div className="absolute bottom-2 right-2 text-white text-xs px-2 py-1">
-                  {stream.viewers}
+                <div className="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                  👁️ {stream.viewers}
                 </div>
               </div>
 
               {/* Text Section */}
               <div
-                className="flex items-center justify-start px-3"
+                className="flex items-center justify-start px-3 py-2 h-1/4"
                 style={{ 
-                  
                   width: '100%',
                   background: '#D9D9D9',
                   boxShadow: 'inset 0 1px 4px rgba(255, 255, 255, 0.08), inset 0 1px 4px rgba(255, 255, 255, 0.08)'
                 }}
               >
                 <span 
-                  className="text-white font-medium whitespace-nowrap overflow-hidden"
+                  className="text-white font-medium truncate w-full"
                   style={{
-                    width: '135px',
-                    
-                    fontSize: '12px',
+                    fontSize: 'clamp(10px, 2.5vw, 12px)',
                     lineHeight: '18px',
-                    textAlign: 'left',
-                    opacity: 1,
-                    textOverflow: 'ellipsis'
+                    textAlign: 'left'
                   }}
                 >
                   {stream.name}
