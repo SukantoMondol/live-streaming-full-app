@@ -145,3 +145,4 @@ const mockVideos: Video[] = [
 ## License
 
 MIT License - feel free to use this project for your own video streaming applications!
+# streaming
